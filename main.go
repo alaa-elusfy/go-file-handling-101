@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"time"
 )
 
 func main() {
@@ -25,6 +26,9 @@ func main() {
 	pathDummyFile := "dummy.txt"
 	fmt.Println("Delete File:", deleteFile(pathDummyFile))
 
+	size, modTime, _ := fileStats(path)
+	fmt.Println("File Size:", size)
+	fmt.Println("File Last Modified Time:", modTime)
 }
 
 func fileExists(path string) (bool, error) {
@@ -79,4 +83,16 @@ func readFile(path string) ([]byte, error) {
 
 func deleteFile(path string) error {
 	return os.Remove(path)
+}
+
+func fileStats(path string) (int64, time.Time, error) {
+	file, err := os.Lstat(path)
+	if err != nil {
+		return -1, time.Time{}, err
+	}
+
+	size := file.Size()
+	modTime := file.ModTime()
+
+	return size, modTime, nil
 }
