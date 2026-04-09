@@ -22,6 +22,9 @@ func main() {
 	fmt.Println("File Content:\n-------------\n" + string(data))
 	fmt.Println("-------------")
 
+	pathDummyFile := "dummy.txt"
+	fmt.Println("Delete File:", deleteFile(pathDummyFile))
+
 }
 
 func fileExists(path string) (bool, error) {
@@ -72,4 +75,8 @@ func appendFile(path string, data []byte) error {
 
 func readFile(path string) ([]byte, error) {
 	return os.ReadFile(path)
+}
+
+func deleteFile(path string) error {
+	return os.Remove(path)
 }
