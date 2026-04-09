@@ -18,6 +18,10 @@ func main() {
 	fmt.Println("Write File:", writeFile(path, []byte("Hello World")))
 	fmt.Println("Append File:", appendFile(path, []byte("\nGood Bye")))
 
+	data, _ := readFile(path)
+	fmt.Println("File Content:\n-------------\n" + string(data))
+	fmt.Println("-------------")
+
 }
 
 func fileExists(path string) (bool, error) {
@@ -64,4 +68,8 @@ func appendFile(path string, data []byte) error {
 
 	_, err = file.Write(data)
 	return err
+}
+
+func readFile(path string) ([]byte, error) {
+	return os.ReadFile(path)
 }
