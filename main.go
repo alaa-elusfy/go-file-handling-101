@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"os"
 	"time"
 )
@@ -33,6 +34,12 @@ func main() {
 
 	copiedPath := "copy.txt"
 	fmt.Println("Copying File:", copyFile(path, copiedPath))
+
+	fmt.Println("\nListed Files:")
+	listedFiles, _ := listDirFiles("./")
+	for _, file := range listedFiles {
+		fmt.Println(file.Name())
+	}
 }
 
 func fileExists(path string) (bool, error) {
@@ -120,4 +127,19 @@ func copyFile(srcPath, destPath string) error {
 	}
 
 	return dest.Sync()
+}
+
+func listDirFiles(dirPath string) ([]fs.DirEntry, error) {
+	entries, err := os.ReadDir(dirPath)
+	if err != nil {
+		return nil, err
+	}
+
+	listedFiles := make([]fs.DirEntry, 0)
+	for _, entry := range entries {
+		if !entry.IsDir() {
+			listedFiles = append(listedFiles, entry)
+		}
+	}
+	return listedFiles, nil
 }
