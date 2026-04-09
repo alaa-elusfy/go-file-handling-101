@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"time"
 )
@@ -29,6 +30,9 @@ func main() {
 	size, modTime, _ := fileStats(path)
 	fmt.Println("File Size:", size)
 	fmt.Println("File Last Modified Time:", modTime)
+
+	copiedPath := "copy.txt"
+	fmt.Println("Copying File:", copyFile(path, copiedPath))
 }
 
 func fileExists(path string) (bool, error) {
@@ -95,4 +99,25 @@ func fileStats(path string) (int64, time.Time, error) {
 	modTime := file.ModTime()
 
 	return size, modTime, nil
+}
+
+func copyFile(srcPath, destPath string) error {
+	src, err := os.Open(srcPath)
+	if err != nil {
+		return err
+	}
+	defer src.Close()
+
+	dest, err := os.Create(destPath)
+	if err != nil {
+		return err
+	}
+	defer dest.Close()
+
+	_, err = io.Copy(dest, src)
+	if err != nil {
+		return err
+	}
+
+	return dest.Sync()
 }
