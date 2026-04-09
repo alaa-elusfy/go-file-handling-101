@@ -16,6 +16,7 @@ func main() {
 	fmt.Println("File created if not exist:", createFileIfNotExist(path))
 
 	fmt.Println("Write File:", writeFile(path, []byte("Hello World")))
+	fmt.Println("Append File:", appendFile(path, []byte("\nGood Bye")))
 
 }
 
@@ -52,4 +53,15 @@ func createFileIfNotExist(path string) error {
 
 func writeFile(path string, data []byte) error {
 	return os.WriteFile(path, data, 0644)
+}
+
+func appendFile(path string, data []byte) error {
+	file, err := os.OpenFile(path, os.O_WRONLY|os.O_APPEND, 0666)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+
+	_, err = file.Write(data)
+	return err
 }
